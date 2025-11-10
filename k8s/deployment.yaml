@@ -17,8 +17,8 @@ spec:
     spec:
       containers:
         - name: notes-api
-          image: REPLACE_WITH_REGISTRY/notes-api:latest
-          imagePullPolicy: IfNotPresent
+          image: notes-api:latest
+          imagePullPolicy: Never
           ports:
             - containerPort: 8080
           readinessProbe:

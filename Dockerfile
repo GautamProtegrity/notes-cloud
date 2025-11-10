@@ -1,6 +1,6 @@
 ## Multi-stage Dockerfile for Notes API
 ## Build stage (optional) - builds the jar using Maven
-FROM maven:3.10.1-eclipse-temurin-17 as builder
+FROM maven:3.9-eclipse-temurin-17 AS builder
 WORKDIR /workspace
 COPY pom.xml mvnw .mvn/ ./
 COPY src ./src
@@ -12,5 +12,5 @@ WORKDIR /app
 # copy the packaged jar from the builder stage
 COPY --from=builder /workspace/target/*.jar app.jar
 
-EXPOSE 8080
+EXPOSE 8081
 ENTRYPOINT ["java","-jar","/app/app.jar"]
